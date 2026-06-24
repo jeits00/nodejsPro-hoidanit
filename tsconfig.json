@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "module": "commonjs",
+    "esModuleInterop": true,
+    "target": "es6",
+    "sourceMap": true,
+    "skipLibCheck": true,
+    "outDir": "dist",
+
+  },
+
+  "exclude": [
+      // "types": ["node"],
+      // "moduleResolution": "node",
+  ]
+}
