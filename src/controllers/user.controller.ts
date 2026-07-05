@@ -1,4 +1,5 @@
 import { Request, Response } from "express";
+import { handleCreateUser } from "../service/user.service";
 
 const getHomePage = (req: Request, res: Response) => {
     res.render("home.ejs");
@@ -9,7 +10,12 @@ const getCreateUserPage = (req: Request, res: Response) => {
 }
 
 const postCreateUser = (req: Request, res: Response) => {
-    console.log(">>> Check data: ", req.body);
+
+    const {fullName, email, address} = req.body;
+    
+    // handle create user
+    handleCreateUser(fullName, email, address);
+
     return res.redirect("/");
 }
 
