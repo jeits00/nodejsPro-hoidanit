@@ -1,3 +1,4 @@
+import getConnection from "../config/database";
 
 const handleCreateUser = (
     fullName: string,
@@ -8,6 +9,22 @@ const handleCreateUser = (
 
         // return result 
         console.log(">>> insert a new user");
-    }
+}
 
-export { handleCreateUser }
+const getAllUser = async () => {
+    const connection = await getConnection();
+    // A simple SELECT query
+    try {
+        const [results, fields] = await connection.query(
+            'SELECT * FROM `user`'
+        );
+        return results
+
+    
+    } catch (err) {
+        console.log(err);
+        return [];
+    }
+}
+
+export { handleCreateUser, getAllUser    }

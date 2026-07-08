@@ -1,8 +1,14 @@
 import { Request, Response } from "express";
-import { handleCreateUser } from "../service/user.service";
+import { getAllUser, handleCreateUser } from "../service/user.service";
 
-const getHomePage = (req: Request, res: Response) => {
-    res.render("home.ejs");
+const getHomePage = async (req: Request, res: Response) => {
+    // get users
+    const users = await getAllUser();
+    console.log("Check user: ", users);
+    // x <- y
+    res.render("home.ejs", {
+        users: users
+    });
 }
 
 const getCreateUserPage = (req: Request, res: Response) => {
