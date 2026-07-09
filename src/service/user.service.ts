@@ -1,14 +1,23 @@
 import getConnection from "../config/database";
 
-const handleCreateUser = (
+const handleCreateUser = async (
     fullName: string,
     email: string,
     address: string ) => {
 
-        // insert into database 
+        // insert into database - tạo mới user
+        const connection = await getConnection();
+        
+        try {
+            const sql = 'INSERT INTO `user`(`name`, `email`, `address`) VALUES (?, ?, ?)';
+            const values = [fullName, email, address];
+            const [result, fields] = await connection.execute(sql, values);
+            return result;
 
-        // return result 
-        console.log(">>> insert a new user");
+        } catch (error) {
+            console.log(error);
+            return [];
+        }
 }
 
 const getAllUser = async () => {
@@ -19,7 +28,6 @@ const getAllUser = async () => {
             'SELECT * FROM `user`'
         );
         return results
-
     
     } catch (err) {
         console.log(err);
