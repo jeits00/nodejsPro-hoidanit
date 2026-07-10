@@ -4,7 +4,7 @@ import { getAllUser, handleCreateUser } from "../services/user.service";
 const getHomePage = async (req: Request, res: Response) => {
     // get users
     const users = await getAllUser();
-    console.log("Check user: ", users);
+
     // x <- y
     res.render("home.ejs", {
         users: users
