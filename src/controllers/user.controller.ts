@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { getAllUser, handleCreateUser } from "../service/user.service";
+import { getAllUser, handleCreateUser } from "../services/user.service";
 
 const getHomePage = async (req: Request, res: Response) => {
     // get users
