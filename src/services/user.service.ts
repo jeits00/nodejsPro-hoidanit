@@ -35,4 +35,17 @@ const getAllUser = async () => {
     }
 }
 
-export { handleCreateUser, getAllUser    }
+const handleDeleteUser = async (id: string) => {
+    try {
+        const connection = await getConnection();
+        const sql = 'DELETE FROM `user` WHERE `id` = ? ';
+        const values = [id];
+        const [result, fields] = await connection.execute(sql, values);
+        return result;
+    } catch (err) {
+        console.log(err);
+        return []
+    }
+}
+
+export { handleCreateUser, getAllUser, handleDeleteUser }
